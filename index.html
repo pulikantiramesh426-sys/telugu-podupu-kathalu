@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075b36">
+<title>తెలుగు పొడుపు కథలు</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:sans-serif;
+ background:#f4f8f1;
+ color:#173d2c;
+ padding-bottom:85px;
+}
+header{
+ background:#075b36;
+ color:white;
+ padding:24px 18px;
+ border-radius:0 0 25px 25px;
+}
+header h2{font-size:25px;margin-bottom:8px}
+header p{font-size:14px}
+.search{
+ margin:20px 16px;
+ background:white;
+ border-radius:30px;
+ padding:14px 18px;
+ box-shadow:0 3px 12px #0001;
+}
+.search input{
+ width:100%;border:0;outline:0;
+ font-size:17px;background:transparent;
+}
+h3.section{margin:22px 18px 14px;color:#075b36;font-size:21px}
+.categories{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:13px;padding:0 16px;
+}
+.category{
+ padding:23px 8px;
+ border-radius:20px;
+ text-align:center;
+ font-size:17px;
+ font-weight:bold;
+ background:#d9f3e2;
+ border:0;
+}
+.category:nth-child(2){background:#ffe5e8}
+.category:nth-child(3){background:#e4eaff}
+.category:nth-child(4){background:#fff0c9}
+.daily{
+ margin:0 16px;
+ background:white;
+ border:2px solid #b6d58b;
+ border-radius:22px;
+ padding:22px 16px;
+ text-align:center;
+ box-shadow:0 5px 15px #0001;
+}
+.daily h2{font-size:22px;margin:12px 0}
+.daily p{font-size:17px;margin:15px 0}
+button{
+ cursor:pointer;
+}
+.answer-btn,.action{
+ border:0;border-radius:30px;
+ background:#087c4b;color:white;
+ padding:12px 20px;font-size:15px;
+ margin:5px 3px;
+}
+.riddle{
+ background:white;
+ margin:12px 16px;
+ padding:20px 16px;
+ border-radius:18px;
+ border-left:5px solid #087c4b;
+ box-shadow:0 3px 12px #0001;
+}
+.riddle h2{font-size:20px;color:#202820}
+.riddle p{font-size:17px;margin:12px 0;color:#444}
+.answer{
+ display:none;
+ color:#087c4b!important;
+ font-weight:bold;
+}
+nav{
+ position:fixed;bottom:0;left:0;width:100%;
+ background:white;
+ display:flex;justify-content:space-around;
+ padding:12px 3px;
+ box-shadow:0 -3px 12px #0001;
+}
+nav button{
+ border:0;background:none;color:#075b36;
+ font-size:13px;
+}
+nav span{display:block;font-size:22px;margin-bottom:4px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>🧩 తెలుగు పొడుపు కథలు</h2>
+<p>ఆలోచించండి... సమాధానం కనుక్కోండి!</p>
+</header>
+
+<div class="search">
+<input id="search" placeholder="🔍 పొడుపు కథ కోసం వెతకండి..." oninput="searchRiddles()">
+</div>
+
+<h3 class="section">📚 కథల విభాగాలు</h3>
+<div class="categories">
+<button class="category" onclick="showCategory('అన్ని')">📖<br>అన్ని పొడుపు కథలు</button>
+<button class="category" onclick="showCategory('పిల్లల')">👧<br>పిల్లల కథలు</button>
+<button class="category" onclick="showCategory('సరదా')">😂<br>సరదా కథలు</button>
+<button class="category" onclick="showCategory('తెలివి')">🧠<br>తెలివి కథలు</button>
+</div>
+
+<h3 class="section">⭐ ఈరోజు పొడుపు కథ</h3>
+<div class="daily">
+<h2 id="dailyQuestion">నోరు లేదు కానీ మాట్లాడుతుంది. అది ఏమిటి?</h2>
+<p id="dailyAnswer" class="answer">సమాధానం: పుస్తకం 📖</p>
+<button class="answer-btn" onclick="showDailyAnswer()">సమాధానం చూడండి 👀</button>
+</div>
+
+<h3 class="section">🧩 మరిన్ని పొడుపు కథలు</h3>
+<div id="riddles"></div>
+
+<nav>
+<button onclick="showCategory('అన్ని')"><span>🏠</span>హోమ్</button>
+<button onclick="showCategory('పిల్లల')"><span>📚</span>పిల్లలు</button>
+<button onclick="showFavorites()"><span>❤️</span>ఇష్టమైనవి</button>
+<button onclick="shareApp()"><span>📤</span>షేర్</button>
+</nav>
+
+<script>
+const riddles = [
+{q:"నోరు లేదు కానీ మాట్లాడుతుంది. అది ఏమిటి?",a:"పుస్తకం",c:"పిల్లల"},
+{q:"కాళ్లు లేవు కానీ పరుగెడుతుంది. అది ఏమిటి?",a:"నది",c:"తెలివి"},
+{q:"రెక్కలు లేవు కానీ ఎగురుతుంది. అది ఏమిటి?",a:"గాలిపటం",c:"పిల్లల"},
+{q:"పగలు కనిపించదు, రాత్రి కనిపిస్తుంది. అది ఏమిటి?",a:"నక్షత్రం",c:"సరదా"},
+{q:"ఎంత తీసినా తరగనిది ఏమిటి?",a:"జ్ఞానం",c:"తెలివి"},
+{q:"తల ఉంది, తోక ఉంది, కానీ శరీరం లేదు. ఏమిటది?",a:"నాణెం",c:"సరదా"},
+{q:"కళ్ళు ఉన్నాయి కానీ చూడలేదు. ఏమిటది?",a:"బంగాళాదుంప",c:"పిల్లల"},
+{q:"నీళ్లలో పుడుతుంది, నీళ్లలోనే కరుగుతుంది. ఏమిటది?",a:"ఉప్పు",c:"తెలివి"}
+];
+
+let favorites = JSON.parse(localStorage.getItem("podupuFavs") || "[]");
+
+function display(list){
+ const box=document.getElementById("riddles");
+ box.innerHTML="";
+ if(!list.length){
+  box.innerHTML="<p style='padding:20px'>కథలు దొరకలేదు.</p>";
+  return;
+ }
+ list.forEach(item=>{
+  const index=riddles.indexOf(item);
+  const card=document.createElement("div");
+  card.className="riddle";
+  card.innerHTML=`
+   <h2>${item.q}</h2>
+   <p class="answer" id="ans${index}">సమాధానం: ${item.a}</p>
+   <button class="answer-btn" onclick="showAnswer(${index})">సమాధానం చూడండి</button>
+   <button class="action" onclick="toggleFavorite(${index})">${favorites.includes(index)?"❤️ ఇష్టం":"♡ ఇష్టమైనవి"}</button>
+  `;
+  box.appendChild(card);
+ });
+}
+
+function showAnswer(i){
+ const a=document.getElementById("ans"+i);
+ if(a)a.style.display="block";
+}
+function showDailyAnswer(){
+ document.getElementById("dailyAnswer").style.display="block";
+}
+function showCategory(c){
+ document.getElementById("search").value="";
+ display(c==="అన్ని"?riddles:riddles.filter(x=>x.c===c));
+}
+function searchRiddles(){
+ const v=document.getElementById("search").value.trim();
+ display(riddles.filter(x=>x.q.includes(v)||x.a.includes(v)));
+}
+function toggleFavorite(i){
+ if(favorites.includes(i))favorites=favorites.filter(x=>x!==i);
+ else favorites.push(i);
+ localStorage.setItem("podupuFavs",JSON.stringify(favorites));
+ display(riddles);
+}
+function showFavorites(){
+ display(riddles.filter((x,i)=>favorites.includes(i)));
+}
+function shareApp(){
+ if(navigator.share){
+  navigator.share({title:"తెలుగు పొడుపు కథలు",text:"తెలుగు పొడుపు కథలు చదవండి!"});
+ }else{
+  alert("ఈ యాప్ లింక్‌ను షేర్ చేయడానికి బ్రౌజర్ Share ఉపయోగించండి.");
+ }
+}
+display(riddles);
+</script>
+
+</body>
+</html>
