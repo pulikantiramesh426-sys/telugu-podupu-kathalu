@@ -368,11 +368,24 @@ function searchRiddles(){
  const v=document.getElementById("search").value.trim();
  display(riddles.filter(x=>x.q.includes(v)||x.a.includes(v)));
 }
-function toggleFavorite(i){
- if(favorites.includes(i))favorites=favorites.filter(x=>x!==i);
- else favorites.push(i);
- localStorage.setItem("podupuFavs",JSON.stringify(favorites));
- display(riddles);
+function toggleFavorite(i) {
+  if (favorites.includes(i)) {
+    favorites = favorites.filter(x => x !== i);
+  } else {
+    favorites.push(i);
+  }
+
+  localStorage.setItem("podupuFavs", JSON.stringify(favorites));
+
+  if (document.getElementById("kidsPage").style.display === "block") {
+    showKidsPage();
+  } else if (document.getElementById("funPage").style.display === "block") {
+    showFunPage();
+  } else if (document.getElementById("smartPage").style.display === "block") {
+    showSmartPage();
+  } else {
+    display(riddles);
+  }
 }
 function showFavorites(){
  document.getElementById("homePage").style.display = "block";
