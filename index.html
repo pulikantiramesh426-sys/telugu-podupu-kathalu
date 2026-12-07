@@ -144,7 +144,11 @@ nav span{display:block;font-size:22px;margin-bottom:4px}
 <h3 class="section">🧩 మరిన్ని పొడుపు కథలు</h3>
 <div id="riddles"></div>
 
-
+<div id="kidsPage" style="display:none;">
+  <h2>🧒 పిల్లల ప్రత్యేక పొడుపు కథలు</h2>
+  <p>పిల్లలూ! సరదాగా పొడుపు కథలు ఆడుకుందాం.</p>
+  <div id="kidsRiddles"></div>
+</div>
 <nav>
 <button class="active" onclick="setActive(this);showCategory('అన్ని')"><span>🏠</span>హోమ్</button>
 <button onclick="setActive(this);showCategory('పిల్లల')"><span>📚</span>పిల్లలు</button>
@@ -159,6 +163,13 @@ nav span{display:block;font-size:22px;margin-bottom:4px}
     btn.classList.remove("active");
   });
   button.classList.add("active");
+ }
+ function showKidsPage() {
+  document.getElementById("riddles").style.display = "none";
+  document.getElementById("kidsPage").style.display = "block";
+
+  const kids = riddles.filter(item => item.c === "పిల్లల");
+  displayKids(kids);
  }
 const riddles = [
 {q:"నోరు లేదు కానీ మాట్లాడుతుంది. అది ఏమిటి?",a:"పుస్తకం",c:"పిల్లల"},
@@ -185,7 +196,38 @@ for (let i = riddles.length - 1; i >= 0; i--) {
 }
 
 let favorites = JSON.parse(localStorage.getItem("podupuFavs") || "[]");
+function displayKids(list) {
+  const box = document.getElementById("kidsRiddles");
+  box.innerHTML = "";
 
+  if (!list.length) {
+    box.innerHTML = "<p>పిల్లల కథలు త్వరలో వస్తాయి!</p>";
+    return;
+  }
+
+  list.forEach(item => {
+    const index = riddles.indexOf(item);
+    const card = document.createElement("div");
+    card.className = "riddle";
+
+    card.innerHTML = `
+      <h2>${item.q}</h2>
+      <p class="answer" id="kidsAns${index}">సమాధానం: ${item.a}</p>
+      <button class="answer-btn" onclick="showKidsAnswer(${index})">సమాధానం చూడండి 👀</button>
+      <button class="action" onclick="toggleFavorite(${index})">♡ ఇష్టమైనవి</button>
+    `;
+
+    box.appendChild(card);
+  });
+   }
+ function showKidsAnswer(i) {
+  const a = document.getElementById("kidsAns" + i);
+  if (a.style.display === "block") {
+    a.style.display = "none";
+  } else {
+    a.style.display = "block";
+  }
+ }
 function display(list){
  const box=document.getElementById("riddles");
  box.innerHTML="";
