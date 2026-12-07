@@ -187,6 +187,15 @@ document.getElementById("kidsPage").style.display = "block";
   const kids = riddles.filter(item => item.c === "పిల్లల");
   displayKids(kids);
  }
+ function showFunPage() {
+  document.getElementById("homePage").style.display = "none";
+  document.getElementById("riddles").style.display = "none";
+  document.getElementById("kidsPage").style.display = "none";
+  document.getElementById("funPage").style.display = "block";
+
+  const fun = riddles.filter(item => item.c === "సరదా");
+  displayFun(fun);
+ }
 function showHomePage() {
   document.getElementById("homePage").style.display = "block";
   document.getElementById("kidsPage").style.display = "none";
@@ -230,6 +239,39 @@ function displayKids(list) {
     box.appendChild(card);
   });
    }
+ function displayFun(list) {
+  const box = document.getElementById("funRiddles");
+  box.innerHTML = "";
+
+  if (!list.length) {
+    box.innerHTML = "<p>సరదా కథలు త్వరలో వస్తాయి!</p>";
+    return;
+  }
+
+  list.forEach(item => {
+    const index = riddles.indexOf(item);
+    const card = document.createElement("div");
+    card.className = "riddle";
+
+    card.innerHTML = `
+      <h2>${item.q}</h2>
+      <p class="answer" id="funAns${index}">సమాధానం: ${item.a}</p>
+      <button class="answer-btn" onclick="showFunAnswer(${index})">సమాధానం చూడండి 👀</button>
+      <button class="action" onclick="toggleFavorite(${index})">♡ ఇష్టమైనవి</button>
+    `;
+
+    box.appendChild(card);
+  });
+}
+
+function showFunAnswer(i) {
+  const a = document.getElementById("funAns" + i);
+  if (a.style.display === "block") {
+    a.style.display = "none";
+  } else {
+    a.style.display = "block";
+  }
+}
  function showKidsAnswer(i) {
   const a = document.getElementById("kidsAns" + i);
   if (a.style.display === "block") {
