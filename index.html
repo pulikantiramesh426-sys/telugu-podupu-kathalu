@@ -144,14 +144,22 @@ nav span{display:block;font-size:22px;margin-bottom:4px}
 <h3 class="section">🧩 మరిన్ని పొడుపు కథలు</h3>
 <div id="riddles"></div>
 
+
 <nav>
-<button onclick="showCategory('అన్ని')"><span>🏠</span>హోమ్</button>
-<button onclick="showCategory('పిల్లల')"><span>📚</span>పిల్లలు</button>
-<button onclick="showFavorites()"><span>❤️</span>ఇష్టమైనవి</button>
-<button onclick="shareApp()"><span>📤</span>షేర్</button>
+<button class="active" onclick="setActive(this);showCategory('అన్ని')"><span>🏠</span>హోమ్</button>
+<button onclick="setActive(this);showCategory('పిల్లల')"><span>📚</span>పిల్లలు</button>
+<button onclick="setActive(this);showFavorites()"><span>❤️</span>ఇష్టమైనవి</button>
+<button onclick="setActive(this);shareApp()"><span>📤</span>షేర్</button>
 </nav>
 
+
 <script>
+ function setActive(button) {
+  document.querySelectorAll("nav button").forEach(btn => {
+    btn.classList.remove("active");
+  });
+  button.classList.add("active");
+ }
 const riddles = [
 {q:"నోరు లేదు కానీ మాట్లాడుతుంది. అది ఏమిటి?",a:"పుస్తకం",c:"పిల్లల"},
 {q:"కాళ్లు లేవు కానీ పరుగెడుతుంది. అది ఏమిటి?",a:"నది",c:"తెలివి"},
