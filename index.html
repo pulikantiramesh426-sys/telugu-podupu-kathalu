@@ -254,7 +254,7 @@ function displayKids(list) {
       <h2>${item.q}</h2>
       <p class="answer" id="kidsAns${index}">సమాధానం: ${item.a}</p>
       <button class="answer-btn" onclick="showKidsAnswer(${index})">సమాధానం చూడండి 👀</button>
-      <button class="action" onclick="toggleFavorite(${index})">♡ ఇష్టమైనవి</button>
+      <button class="action" onclick="toggleFavorite(${index})">${favorites.includes(index) ? "❤️ ఇష్టమైనవి" : "♡ ఇష్టమైనవి"}</button>
     `;
 
     box.appendChild(card);
