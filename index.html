@@ -375,6 +375,12 @@ function toggleFavorite(i){
  display(riddles);
 }
 function showFavorites(){
+ document.getElementById("homePage").style.display = "block";
+ document.getElementById("riddles").style.display = "block";
+ document.getElementById("kidsPage").style.display = "none";
+ document.getElementById("funPage").style.display = "none";
+ document.getElementById("smartPage").style.display = "none";
+
  display(riddles.filter((x,i)=>favorites.includes(i)));
 }
 function shareApp(){
