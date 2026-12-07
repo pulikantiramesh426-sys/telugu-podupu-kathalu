@@ -131,7 +131,7 @@ nav span{display:block;font-size:22px;margin-bottom:4px}
 <button class="category" onclick="showCategory('అన్ని')">📖<br>అన్ని పొడుపు కథలు</button>
 <button class="category" onclick="showKidsPage()">👧<br>పిల్లల కథలు</button>
 <button class="category" onclick="showFunPage()">😂<br>సరదా కథలు</button>
-<button class="category" onclick="showCategory('తెలివి')">🧠<br>తెలివి కథలు</button>
+<button class="category" onclick="showSmartPage()">🧠<br>తెలివి కథలు</button>
 </div>
 
 <h3 class="section">⭐ ఈరోజు పొడుపు కథ</h3>
@@ -153,6 +153,11 @@ nav span{display:block;font-size:22px;margin-bottom:4px}
   <h2>😂 సరదా పొడుపు కథలు</h2>
   <p>నవ్వుతూ ఆలోచించండి!</p>
   <div id="funRiddles"></div>
+ </div>
+ <div id="smartPage" style="display:none;">
+  <h2>🧠 తెలివి పొడుపు కథలు</h2>
+  <p>మీ తెలివికి పరీక్ష పెట్టుకోండి!</p>
+  <div id="smartRiddles"></div>
  </div>
 <nav>
 <button class="active" onclick="setActive(this);showHomePage()"><span>🏠</span>హోమ్</button>
@@ -196,10 +201,21 @@ document.getElementById("funPage").style.display = "none";
   const fun = riddles.filter(item => item.c === "సరదా");
   displayFun(fun);
  }
+ function showSmartPage() {
+  document.getElementById("homePage").style.display = "none";
+  document.getElementById("riddles").style.display = "none";
+  document.getElementById("kidsPage").style.display = "none";
+  document.getElementById("funPage").style.display = "none";
+  document.getElementById("smartPage").style.display = "block";
+
+  const smart = riddles.filter(item => item.c === "తెలివి");
+  displaySmart(smart);
+ }
 function showHomePage() {
   document.getElementById("homePage").style.display = "block";
   document.getElementById("kidsPage").style.display = "none";
  document.getElementById("funPage").style.display = "none";
+ document.getElementById("smartPage").style.display = "none";
   display(riddles);
 }
 // Remove duplicate riddles automatically
@@ -264,7 +280,30 @@ function displayKids(list) {
     box.appendChild(card);
   });
 }
+function displaySmart(list) {
+  const box = document.getElementById("smartRiddles");
+  box.innerHTML = "";
 
+  if (!list.length) {
+    box.innerHTML = "<p>తెలివి కథలు త్వరలో వస్తాయి!</p>";
+    return;
+  }
+
+  list.forEach(item => {
+    const index = riddles.indexOf(item);
+    const card = document.createElement("div");
+    card.className = "riddle";
+
+    card.innerHTML = `
+      <h2>${item.q}</h2>
+      <p class="answer" id="smartAns${index}">సమాధానం: ${item.a}</p>
+      <button class="answer-btn" onclick="showSmartAnswer(${index})">సమాధానం చూడండి 👀</button>
+      <button class="action" onclick="toggleFavorite(${index})">♡ ఇష్టమైనవి</button>
+    `;
+
+    box.appendChild(card);
+  });
+}
 function showFunAnswer(i) {
   const a = document.getElementById("funAns" + i);
   if (a.style.display === "block") {
@@ -273,6 +312,14 @@ function showFunAnswer(i) {
     a.style.display = "block";
   }
 }
+ function showSmartAnswer(i) {
+  const a = document.getElementById("smartAns" + i);
+  if (a.style.display === "block") {
+    a.style.display = "none";
+  } else {
+    a.style.display = "block";
+  }
+ }
  function showKidsAnswer(i) {
   const a = document.getElementById("kidsAns" + i);
   if (a.style.display === "block") {
