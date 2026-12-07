@@ -150,6 +150,19 @@ const riddles = [
 {q:"నీళ్లలో పుడుతుంది, నీళ్లలోనే కరుగుతుంది. ఏమిటది?",a:"ఉప్పు",c:"తెలివి"}
 ];
 
+// Remove duplicate riddles automatically
+const seenRiddles = new Set();
+
+for (let i = riddles.length - 1; i >= 0; i--) {
+  const key = riddles[i].q.trim().replace(/\s+/g, " ");
+
+  if (seenRiddles.has(key)) {
+    riddles.splice(i, 1);
+  } else {
+    seenRiddles.add(key);
+  }
+}
+
 let favorites = JSON.parse(localStorage.getItem("podupuFavs") || "[]");
 
 function display(list){
