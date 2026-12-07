@@ -183,7 +183,7 @@ nav span{display:block;font-size:22px;margin-bottom:4px}
   document.getElementById("homePage").style.display = "none";
 document.getElementById("riddles").style.display = "none";
 document.getElementById("kidsPage").style.display = "block";
-
+document.getElementById("funPage").style.display = "none";
   const kids = riddles.filter(item => item.c === "పిల్లల");
   displayKids(kids);
  }
@@ -199,6 +199,7 @@ document.getElementById("kidsPage").style.display = "block";
 function showHomePage() {
   document.getElementById("homePage").style.display = "block";
   document.getElementById("kidsPage").style.display = "none";
+ document.getElementById("funPage").style.display = "none";
   display(riddles);
 }
 // Remove duplicate riddles automatically
