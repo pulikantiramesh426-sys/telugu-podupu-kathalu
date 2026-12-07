@@ -189,6 +189,7 @@ nav span{display:block;font-size:22px;margin-bottom:4px}
 document.getElementById("riddles").style.display = "none";
 document.getElementById("kidsPage").style.display = "block";
 document.getElementById("funPage").style.display = "none";
+  document.getElementById("smartPage").style.display = "none";
   const kids = riddles.filter(item => item.c === "పిల్లల");
   displayKids(kids);
  }
@@ -196,6 +197,7 @@ document.getElementById("funPage").style.display = "none";
   document.getElementById("homePage").style.display = "none";
   document.getElementById("riddles").style.display = "none";
   document.getElementById("kidsPage").style.display = "none";
+  document.getElementById("smartPage").style.display = "none";
   document.getElementById("funPage").style.display = "block";
 
   const fun = riddles.filter(item => item.c === "సరదా");
@@ -213,9 +215,11 @@ document.getElementById("funPage").style.display = "none";
  }
 function showHomePage() {
   document.getElementById("homePage").style.display = "block";
+  document.getElementById("riddles").style.display = "block";
   document.getElementById("kidsPage").style.display = "none";
- document.getElementById("funPage").style.display = "none";
- document.getElementById("smartPage").style.display = "none";
+  document.getElementById("funPage").style.display = "none";
+  document.getElementById("smartPage").style.display = "none";
+  document.getElementById("search").value = "";
   display(riddles);
 }
 // Remove duplicate riddles automatically
