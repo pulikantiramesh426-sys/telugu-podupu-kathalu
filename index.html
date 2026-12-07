@@ -150,7 +150,7 @@ nav span{display:block;font-size:22px;margin-bottom:4px}
   <div id="kidsRiddles"></div>
 </div>
 <nav>
-<button class="active" onclick="setActive(this);showCategory('అన్ని')"><span>🏠</span>హోమ్</button>
+<button class="active" onclick="setActive(this);showHomePage()"><span>🏠</span>హోమ్</button>
 <button onclick="setActive(this);showKidsPage()"><span>📚</span>పిల్లలు</button>
 <button onclick="setActive(this);showFavorites()"><span>❤️</span>ఇష్టమైనవి</button>
 <button onclick="setActive(this);shareApp()"><span>📤</span>షేర్</button>
@@ -182,7 +182,11 @@ document.getElementById("kidsPage").style.display = "block";
   const kids = riddles.filter(item => item.c === "పిల్లల");
   displayKids(kids);
  }
-
+function showHomePage() {
+  document.getElementById("homePage").style.display = "block";
+  document.getElementById("kidsPage").style.display = "none";
+  display(riddles);
+}
 // Remove duplicate riddles automatically
 const seenRiddles = new Set();
 
