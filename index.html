@@ -195,6 +195,17 @@ nav span{display:block;font-size:22px;margin-bottom:4px}
     <h2 id="myTotalScore">0</h2>
     <p>మొత్తం పాయింట్లు</p>
     <p id="myPlayedDays">ఆడిన రోజులు: 0</p>
+   <h3>💾 స్కోర్ బ్యాకప్</h3>
+
+<button class="answer-btn" onclick="backupScore()">
+💾 Backup చేసుకోండి
+</button>
+
+<input type="file" id="backupFile" accept=".json" onchange="restoreScore(event)" style="display:none;">
+
+<button class="answer-btn" onclick="document.getElementById('backupFile').click()">
+📥 Restore చేసుకోండి
+</button>
   </div>
  </div>
 <nav>
