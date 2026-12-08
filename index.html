@@ -429,7 +429,9 @@ function checkDailyAnswer() {
   }
 
 const answer = input.toLowerCase().trim().replace(/\s+/g, "");
-if (["పుస్తకం", "పుస్తకము", "పుస్తకమ్", "పుస్తక", "book", "books", "pustakam", "pusthakam"].includes(answer)) {
+const correctAnswer = dailyRiddle.a.toLowerCase().replace(/\s+/g, "");
+
+if (answer === correctAnswer) {
     if (played === today) {
       result.textContent = "✅ సరైన సమాధానం! ఈరోజు పాయింట్లు ఇప్పటికే పొందారు.";
     } else {
