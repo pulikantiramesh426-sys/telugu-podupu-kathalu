@@ -428,10 +428,23 @@ function checkDailyAnswer() {
     return;
   }
 
-const answer = input.toLowerCase().trim().replace(/\s+/g, "");
-const correctAnswer = dailyRiddle.a.toLowerCase().replace(/\s+/g, "");
+const acceptedAnswers = {
+  "పుస్తకం": ["పుస్తకము", "పుస్తకమ్", "book", "books", "pustakam", "pusthakam"],
+  "నది": ["నది", "river", "nadi"],
+  "గాలిపటం": ["kite", "galipatam", "gali patam"],
+  "నక్షత్రం": ["నక్షత్రాలు", "star", "stars", "nakshatram"],
+  "జ్ఞానం": ["జ్ఞానము", "knowledge", "gnanam", "jnanam"],
+  "నాణెం": ["నాణెము", "coin", "nanem"],
+  "బంగాళాదుంప": ["బంగాళదుంప", "potato", "bangaladumpa"],
+  "ఉప్పు": ["salt", "uppu"]
+};
 
-if (answer === correctAnswer) {
+const validAnswers = [
+  dailyRiddle.a.toLowerCase().replace(/\s+/g, ""),
+  ...(acceptedAnswers[dailyRiddle.a] || [])
+].map(x => x.toLowerCase().replace(/\s+/g, ""));
+
+if (validAnswers.includes(answer)) {
     if (played === today) {
       result.textContent = "✅ సరైన సమాధానం! ఈరోజు పాయింట్లు ఇప్పటికే పొందారు.";
     } else {
