@@ -391,7 +391,7 @@ function checkDailyAnswer() {
 
   if (["పుస్తకం", "పుస్తకము", "పుస్తక", "book", "books", "pustakam", "pusthakam"].includes(input.toLowerCase().trim())) {
     if (played === today) {
-      result.textContent = "ఈరోజు 10 పాయింట్లు ఇప్పటికే పొందారు!";
+      result.textContent = "✅ సరైన సమాధానం! ఈరోజు పాయింట్లు ఇప్పటికే పొందారు.";
     } else {
       score += 10;
       localStorage.setItem("podupuScore", score);
