@@ -138,7 +138,10 @@ nav span{display:block;font-size:22px;margin-bottom:4px}
 <div class="daily">
 <h2 id="dailyQuestion">నోరు లేదు కానీ మాట్లాడుతుంది. అది ఏమిటి?</h2>
 <p id="dailyAnswer" class="answer">సమాధానం: పుస్తకం 📖</p>
-<button class="answer-btn" onclick="showDailyAnswer()">సమాధానం చూడండి 👀</button>
+<input type="text" id="dailyInput" placeholder="మీ సమాధానం టైప్ చేయండి">
+<button class="answer-btn" onclick="checkDailyAnswer()">సమాధానం Submit చేయండి</button>
+<p id="dailyResult"></p>
+<p id="scoreDisplay">🏆 మొత్తం పాయింట్లు: 0</p>
 </div>
 
 <h3 class="section">🧩 మరిన్ని పొడుపు కథలు</h3>
@@ -361,8 +364,36 @@ function showAnswer(i){
  const a=document.getElementById("ans"+i);
  if(a)a.style.display="block";
 }
-function showDailyAnswer(){
- document.getElementById("dailyAnswer").style.display="block";
+ let score = Number(localStorage.getItem("podupuScore") || 0);
+document.getElementById("scoreDisplay").textContent = "🏆 మొత్తం పాయింట్లు: " + score;
+function checkDailyAnswer() {
+  const input = document.getElementById("dailyInput").value.trim();
+  const result = document.getElementById("dailyResult");
+  const scoreDisplay = document.getElementById("scoreDisplay");
+
+  let score = Number(localStorage.getItem("podupuScore") || 0);
+  const today = new Date().toDateString();
+  const played = localStorage.getItem("dailyPlayedDate");
+
+  if (input === "") {
+    result.textContent = "ముందుగా సమాధానం టైప్ చేయండి!";
+    return;
+  }
+
+  if (input === "పుస్తకం") {
+    if (played === today) {
+      result.textContent = "ఈరోజు 10 పాయింట్లు ఇప్పటికే పొందారు!";
+    } else {
+      score += 10;
+      localStorage.setItem("podupuScore", score);
+      localStorage.setItem("dailyPlayedDate", today);
+      result.textContent = "🎉 సరైన సమాధానం! మీకు 10 పాయింట్లు వచ్చాయి!";
+    }
+  } else {
+    result.textContent = "❌ తప్పు సమాధానం. మళ్లీ ప్రయత్నించండి!";
+  }
+
+  scoreDisplay.textContent = "🏆 మొత్తం పాయింట్లు: " + score;
 }
 function showCategory(c){
  document.getElementById("search").value="";
