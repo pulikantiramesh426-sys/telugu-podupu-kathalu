@@ -427,7 +427,7 @@ function checkDailyAnswer() {
     result.textContent = "ముందుగా సమాధానం టైప్ చేయండి!";
     return;
   }
-
+const answer = input.toLowerCase().trim().replace(/\s+/g, "");
 const acceptedAnswers = {
   "పుస్తకం": ["పుస్తకము", "పుస్తకమ్", "book", "books", "pustakam", "pusthakam"],
   "నది": ["నది", "river", "nadi"],
