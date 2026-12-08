@@ -234,6 +234,11 @@ nav span{display:block;font-size:22px;margin-bottom:4px}
 {q:"కళ్ళు ఉన్నాయి కానీ చూడలేదు. ఏమిటది?",a:"బంగాళాదుంప",c:"పిల్లల"},
 {q:"నీళ్లలో పుడుతుంది, నీళ్లలోనే కరుగుతుంది. ఏమిటది?",a:"ఉప్పు",c:"తెలివి"}
 ];
+ const todayIndex = Math.floor(Date.now() / 86400000) % riddles.length;
+const dailyRiddle = riddles[todayIndex];
+
+document.getElementById("dailyQuestion").textContent = dailyRiddle.q;
+document.getElementById("dailyAnswer").textContent = "సమాధానం: " + dailyRiddle.a;
  function showKidsPage() {
   document.getElementById("homePage").style.display = "none";
 document.getElementById("riddles").style.display = "none";
