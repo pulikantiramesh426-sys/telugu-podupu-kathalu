@@ -528,6 +528,66 @@ function shareApp(){
   alert("ఈ యాప్ లింక్‌ను షేర్ చేయడానికి బ్రౌజర్ Share ఉపయోగించండి.");
  }
 }
+ function backupScore() {
+  const data = {
+    score: localStorage.getItem("podupuScore") || "0",
+    playedDate: localStorage.getItem("dailyPlayedDate") || ""
+  };
+
+  const file = new Blob(
+    [JSON.stringify(data, null, 2)],
+    { type: "application/json" }
+  );
+
+  const url = URL.createObjectURL(file);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "Podupu-Score-Backup.json";
+  link.click();
+  URL.revokeObjectURL(url);
+
+  alert("Backup విజయవంతంగా సేవ్ అయింది!");
+}
+
+function restoreScore(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+    try {
+      const data = JSON.parse(e.target.result);
+
+      if (data.score === undefined ||
+          !Number.isFinite(Number(data.score)) ||
+          Number(data.score) < 0) {
+        alert("సరైన Backup ఫైల్ ఎంచుకోండి!");
+        return;
+      }
+
+      localStorage.setItem("podupuScore", Number(data.score));
+
+      if (typeof data.playedDate === "string") {
+        localStorage.setItem("dailyPlayedDate", data.playedDate);
+      }
+
+      document.getElementById("scoreDisplay").textContent =
+        "🏆 మొత్తం పాయింట్లు: " + Number(data.score);
+
+      document.getElementById("myTotalScore").textContent =
+        Number(data.score);
+
+      alert("పాత స్కోర్ తిరిగి వచ్చింది!");
+    } catch {
+      alert("Backup ఫైల్ సరిగ్గా లేదు!");
+    }
+
+    event.target.value = "";
+  };
+
+  reader.readAsText(file);
+}
 display(riddles);
 </script>
 
