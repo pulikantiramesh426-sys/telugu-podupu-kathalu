@@ -159,6 +159,10 @@ nav span{display:block;font-size:22px;margin-bottom:4px}
   <p>మీ తెలివికి పరీక్ష పెట్టుకోండి!</p>
   <div id="smartRiddles"></div>
  </div>
+ <div id="favoritesPage" style="display:none;">
+  <h2>❤️ నాకు ఇష్టమైన పొడుపు కథలు</h2>
+  <div id="favoritesRiddles"></div>
+ </div>
 <nav>
 <button class="active" onclick="setActive(this);showHomePage()"><span>🏠</span>హోమ్</button>
 <button onclick="setActive(this);showKidsPage()"><span>📚</span>పిల్లలు</button>
@@ -377,24 +381,58 @@ function toggleFavorite(i) {
 
   localStorage.setItem("podupuFavs", JSON.stringify(favorites));
 
-  if (document.getElementById("kidsPage").style.display === "block") {
-    showKidsPage();
-  } else if (document.getElementById("funPage").style.display === "block") {
-    showFunPage();
-  } else if (document.getElementById("smartPage").style.display === "block") {
-    showSmartPage();
-  } else {
-    display(riddles);
-  }
+if (document.getElementById("favoritesPage").style.display === "block") {
+  displayFavorites();
+} else if (document.getElementById("kidsPage").style.display === "block") {
+  showKidsPage();
+} else if (document.getElementById("funPage").style.display === "block") {
+  showFunPage();
+} else if (document.getElementById("smartPage").style.display === "block") {
+  showSmartPage();
+} else {
+  display(riddles);
+         }
 }
-function showFavorites(){
- document.getElementById("homePage").style.display = "block";
- document.getElementById("riddles").style.display = "block";
- document.getElementById("kidsPage").style.display = "none";
- document.getElementById("funPage").style.display = "none";
- document.getElementById("smartPage").style.display = "none";
+function showFavorites() {
+  document.getElementById("homePage").style.display = "none";
+  document.getElementById("riddles").style.display = "none";
+  document.getElementById("kidsPage").style.display = "none";
+  document.getElementById("funPage").style.display = "none";
+  document.getElementById("smartPage").style.display = "none";
+  document.getElementById("favoritesPage").style.display = "block";
 
- display(riddles.filter((x,i)=>favorites.includes(i)));
+  displayFavorites();
+ }
+ function displayFavorites() {
+  const box = document.getElementById("favoritesRiddles");
+  box.innerHTML = "";
+
+  const list = riddles.filter((item, index) => favorites.includes(index));
+
+  if (!list.length) {
+    box.innerHTML = "<p>ఇంకా ఇష్టమైన పొడుపు కథలు లేవు ❤️</p>";
+    return;
+  }
+
+  list.forEach(item => {
+    const index = riddles.indexOf(item);
+    const card = document.createElement("div");
+    card.className = "riddle";
+
+    card.innerHTML = `
+      <h2>${item.q}</h2>
+      <p class="answer" id="favAns${index}">సమాధానం: ${item.a}</p>
+      <button class="answer-btn" onclick="showFavoriteAnswer(${index})">సమాధానం చూడండి 👀</button>
+      <button class="action" onclick="toggleFavorite(${index})">❤️ ఇష్టమైనవి</button>
+    `;
+
+    box.appendChild(card);
+  });
+}
+
+function showFavoriteAnswer(i) {
+  const a = document.getElementById("favAns" + i);
+  a.style.display = a.style.display === "block" ? "none" : "block";
 }
 function shareApp(){
  if(navigator.share){
