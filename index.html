@@ -166,10 +166,19 @@ nav span{display:block;font-size:22px;margin-bottom:4px}
   <h2>❤️ నాకు ఇష్టమైన పొడుపు కథలు</h2>
   <div id="favoritesRiddles"></div>
  </div>
+ <div id="scorePage" style="display:none;">
+  <h2>🏆 నా స్కోర్</h2>
+  <div class="daily">
+    <h2 id="myTotalScore">0</h2>
+    <p>మొత్తం పాయింట్లు</p>
+    <p id="myPlayedDays">ఆడిన రోజులు: 0</p>
+  </div>
+ </div>
 <nav>
 <button class="active" onclick="setActive(this);showHomePage()"><span>🏠</span>హోమ్</button>
 <button onclick="setActive(this);showKidsPage()"><span>📚</span>పిల్లలు</button>
 <button onclick="setActive(this);showFavorites()"><span>❤️</span>ఇష్టమైనవి</button>
+ <button onclick="setActive(this);showScorePage()"><span>🏆</span>స్కోర్</button>
 <button onclick="setActive(this);shareApp()"><span>📤</span>షేర్</button>
 </nav>
 
@@ -434,6 +443,18 @@ function showFavorites() {
 
   displayFavorites();
  }
+ function showScorePage() {
+  document.getElementById("homePage").style.display = "none";
+  document.getElementById("riddles").style.display = "none";
+  document.getElementById("kidsPage").style.display = "none";
+  document.getElementById("funPage").style.display = "none";
+  document.getElementById("smartPage").style.display = "none";
+  document.getElementById("favoritesPage").style.display = "none";
+  document.getElementById("scorePage").style.display = "block";
+
+  const score = Number(localStorage.getItem("podupuScore") || 0);
+  document.getElementById("myTotalScore").textContent = score;
+   }
  function displayFavorites() {
   const box = document.getElementById("favoritesRiddles");
   box.innerHTML = "";
