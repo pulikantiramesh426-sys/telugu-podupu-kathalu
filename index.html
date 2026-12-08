@@ -389,7 +389,7 @@ function checkDailyAnswer() {
     return;
   }
 
-  if (input === "పుస్తకం") {
+  if (["పుస్తకం", "పుస్తకము", "పుస్తక", "book", "books", "pustakam", "pusthakam"].includes(input.toLowerCase().trim())) {
     if (played === today) {
       result.textContent = "ఈరోజు 10 పాయింట్లు ఇప్పటికే పొందారు!";
     } else {
