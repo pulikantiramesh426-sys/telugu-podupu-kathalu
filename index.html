@@ -3,394 +3,519 @@
 <html lang="te">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#075b36">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>తెలుగు పొడుపు కథలు</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:sans-serif;background:#f4f8f1;color:#173d2c;padding-bottom:85px}
-header{background:#075b36;color:white;padding:25px 18px;border-radius:0 0 25px 25px}
-header h2{font-size:25px;margin-bottom:8px}
-header p{font-size:14px}
-.section{margin:22px 18px 14px;color:#075b36;font-size:21px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Noto Sans Telugu",sans-serif;background:#f4f8f1;color:#174c38}
+header{background:#075b3e;color:white;padding:35px 22px 42px;border-radius:0 0 38px 38px}
+header h1{font-size:29px;margin:0 0 12px}
+header p{font-size:17px;margin:0}
+main{padding:22px 16px 110px;max-width:750px;margin:auto}
 .page{display:none}
-#homePage{display:block}
-.home-game,.more-box{margin:18px 16px;padding:22px;background:#e0f4e6;border-radius:22px;text-align:center}
-.home-game h2,.more-box h2{font-size:21px}
-.home-game p,.more-box p{margin:10px 0}
-.riddle{background:white;margin:12px 16px;padding:20px 16px;border-radius:18px;border-left:5px solid #087c4b;box-shadow:0 3px 12px #0001}
-.riddle h2{font-size:19px;line-height:1.5}
-.answer{display:none;color:#087c4b;font-weight:bold;font-size:17px;margin:12px 0}
-button{cursor:pointer}
-.answer-btn,.action,.game-btn{border:0;border-radius:30px;background:#087c4b;color:white;padding:12px 18px;font-size:15px;margin:7px 3px 0 0}
-.action{background:#e7f5eb;color:#075b36}
-.game-card,.score-card{background:white;margin:20px 16px;padding:22px 18px;border-radius:22px;box-shadow:0 4px 15px #0001;text-align:center}
-.game-card h2{font-size:21px;line-height:1.6;margin:20px 0}
-.game-input{width:100%;padding:16px;border:2px solid #8bc99b;border-radius:18px;font-size:18px;text-align:center;outline:none;margin:12px 0;color:#075b36}
-.game-input:focus{border-color:#087c4b}
-#gameMessage{font-size:17px;font-weight:bold;line-height:1.6;margin:15px 0}
-#roundScore{margin:12px}
-.score-card h2{font-size:30px;color:#087c4b;margin:12px}
-.score-card p{margin:12px;font-size:17px}
-.score-card input{display:none}
-.modal{position:fixed;inset:0;background:#0009;z-index:30;display:none;align-items:center;justify-content:center;padding:20px}
-.modal-card{background:white;border-radius:22px;padding:25px;text-align:center;width:100%;max-width:360px}
-.modal-card h2{color:#075b36;margin-bottom:12px}
-.modal-card p{margin:10px 0 18px}
-nav{position:fixed;bottom:0;left:0;width:100%;background:white;display:flex;justify-content:space-around;padding:10px 2px;box-shadow:0 -3px 12px #0001;z-index:10}
-nav button{border:0;background:none;color:#075b36;font-size:12px;padding:5px 9px;border-radius:13px}
-nav button.active{background:#e1f5e9;font-weight:bold}
-nav span{display:block;font-size:22px;margin-bottom:4px}
+.page.active{display:block}
+.card{background:white;border-radius:25px;padding:24px;margin:12px 0;box-shadow:0 5px 22px #0000000b}
+h2{font-size:23px;text-align:center}
+button{border:0;border-radius:30px;padding:14px 22px;background:#087d55;color:white;font-size:17px;cursor:pointer;margin:6px}
+button.secondary{background:#e5f4ec;color:#075b3e}
+button.red{background:#c83f3f}
+button:disabled{opacity:.5}
+input[type=text]{width:100%;padding:17px;border:2px solid #16815c;border-radius:18px;font-size:18px;text-align:center;margin:18px 0;outline:none}
+.center{text-align:center}
+.question{font-size:25px;font-weight:bold;line-height:1.7;text-align:center;margin:28px 0}
+.muted{color:#668174}
+.result{font-size:20px;font-weight:bold;text-align:center;margin:20px 0}
+.bigbtn{width:100%;font-size:20px;padding:18px}
+.riddle{border-bottom:1px solid #e7eee9;padding:15px 2px}
+.riddle:last-child{border:0}
+.riddle strong{display:block;font-size:18px;line-height:1.6}
+.riddle small{color:#688477}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:9px 2px 12px;box-shadow:0 -4px 18px #00000010;z-index:5}
+nav button{background:transparent;color:#356b55;padding:8px 5px;margin:0;font-size:13px;flex:1;border-radius:15px}
+nav button span{display:block;font-size:25px;margin-bottom:4px}
+nav button.active{background:#e3f4eb;color:#087d55;font-weight:bold}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:10;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modalbox{background:white;border-radius:22px;padding:25px;text-align:center;width:100%;max-width:380px}
+textarea{width:100%;min-height:100px;border:1px solid #ccc;border-radius:12px;padding:12px}
 </style>
 </head>
 <body>
 
-<div id="homePage" class="page">
 <header>
-<h2>🧩 తెలుగు పొడుపు కథలు</h2>
-<p>ఆలోచించండి... సమాధానం కనుక్కోండి!</p>
-</header>
-
-<div class="home-game">
-<h2>🎮 గేమ్ ఆడండి</h2>
-<p>మీ తెలివికి పరీక్ష పెట్టుకోండి!</p>
-<button class="game-btn" onclick="openGame()">గేమ్ ప్రారంభించండి</button>
-</div>
-
-<h3 class="section">🧩 పొడుపు కథలు</h3>
-<div id="riddles"></div>
-
-<div class="more-box" id="moreBox">
-<h2>📚 మరిన్ని పొడుపు కథలు</h2>
-<p>ఇంకా ఎన్నో కథలు చదవండి!</p>
-<button class="game-btn" onclick="showMoreRiddles()">మరిన్ని చూడండి ❯</button>
-</div>
-</div>
-
-<div id="gamePage" class="page">
-<header>
-<h2>🎮 పొడుపు కథల గేమ్</h2>
+<h1>🎮 తెలుగు పొడుపు కథలు</h1>
 <p>ప్రశ్నకు సమాధానం టైప్ చేయండి!</p>
 </header>
-<div class="game-card">
-<p id="questionNumber">ప్రశ్న 1</p>
-<h2 id="gameQuestion"></h2>
-<input id="gameAnswer" class="game-input" type="text" placeholder="మీ సమాధానం టైప్ చేయండి">
-<button id="submitGameButton" class="game-btn" onclick="checkTypedAnswer()">సమాధానం Submit చేయండి</button>
-<button id="revealButton" class="answer-btn" onclick="revealGameAnswer()">సమాధానం చూడండి 👀</button>
-<p id="gameMessage"></p>
-<p id="roundScore">ఈ రౌండ్ స్కోర్: 0</p>
-<button id="nextButton" class="game-btn" onclick="nextQuestion()" style="display:none">తర్వాతి ప్రశ్న</button>
-<button id="restartButton" class="game-btn" onclick="newGame()" style="display:none">మళ్లీ ఆడండి</button>
-</div>
-</div>
 
-<div id="favoritesPage" class="page">
-<header><h2>❤️ ఇష్టమైన పొడుపు కథలు</h2></header>
-<div id="favoritesRiddles"></div>
+<main>
+<!-- HOME -->
+<section id="homePage" class="page active">
+<div class="card center">
+<h2>🎮 గేమ్ ఆడండి</h2>
+<p>మీ తెలివికి పరీక్ష పెట్టుకోండి!</p>
+<button class="bigbtn" onclick="openGame()">గేమ్ ప్రారంభించండి</button>
 </div>
+<div class="card">
+<h2>📚 పొడుపు కథలు</h2>
+<div id="riddleList"></div>
+<div class="center">
+<button class="secondary" id="moreBtn" onclick="showMore()">మరిన్ని పొడుపు కథలు</button>
+</div>
+</div>
+</section>
 
-<div id="scorePage" class="page">
-<header><h2>🏆 నా స్కోర్</h2><p>మీరు గెలుచుకున్న పాయింట్లు</p></header>
-<div class="score-card">
-<h2 id="myTotalScore">0</h2>
+<!-- GAME -->
+<section id="gamePage" class="page">
+<div class="card">
+<div class="center muted" id="questionCount">ప్రశ్న 1 / 12</div>
+<div class="question" id="questionText"></div>
+<input id="answerInput" type="text" placeholder="మీ సమాధానం టైప్ చేయండి" autocomplete="off">
+<div class="center">
+<button onclick="checkAnswer()">సమాధానం Submit చేయండి</button>
+<br>
+<button class="secondary" onclick="revealAnswer()">సమాధానం చూడండి 👀</button>
+</div>
+<div class="result" id="gameMessage"></div>
+<div class="center muted" id="scoreText">మీ స్కోర్: 0</div>
+<div class="center" id="nextArea"></div>
+</div>
+</section>
+
+<!-- FAVORITES -->
+<section id="favoritesPage" class="page">
+<div class="card">
+<h2>❤️ ఇష్టమైన పొడుపు కథలు</h2>
+<div id="favoritesList"></div>
+</div>
+</section>
+
+<!-- SCORE -->
+<section id="scorePage" class="page">
+<div class="card center">
+<h2>🏆 మీ స్కోర్</h2>
+<div style="font-size:50px" id="totalScore">0</div>
 <p>మొత్తం పాయింట్లు</p>
-<h3>💾 స్కోర్ బ్యాకప్</h3>
-<button class="answer-btn" onclick="backupScore()">💾 Backup చేసుకోండి</button>
-<input type="file" id="backupFile" accept=".json" onchange="restoreScore(event)">
-<button class="answer-btn" onclick="document.getElementById('backupFile').click()">📥 Restore చేసుకోండి</button>
+<button onclick="backupData()">బ్యాకప్ సేవ్ చేయండి</button>
+<button class="secondary" onclick="document.getElementById('restoreFile').click()">బ్యాకప్ రీస్టోర్ చేయండి</button>
+<input id="restoreFile" type="file" accept=".json" style="display:none" onchange="restoreData(event)">
+<button class="red" onclick="resetScore()">స్కోర్ రీసెట్</button>
 </div>
-</div>
+</section>
 
-<div class="modal" id="resumeModal">
-<div class="modal-card">
-<h2>🎮 పాత గేమ్ ఉంది!</h2>
-<p>నువ్వు గతంలో ఆపిన గేమ్ కొనసాగించాలా? లేక కొత్తగా ప్రారంభించాలా?</p>
-<button class="game-btn" onclick="continueGame()">▶ Continue చేయండి</button>
-<button class="action" onclick="newGame()">🔄 కొత్తగా ప్రారంభించండి</button>
+<!-- SHARE -->
+<section id="sharePage" class="page">
+<div class="card center">
+<h2>📤 షేర్ చేయండి</h2>
+<p>తెలుగు పొడుపు కథల గేమ్‌ను మీ స్నేహితులతో పంచుకోండి.</p>
+<button onclick="shareApp()">షేర్ చేయండి</button>
 </div>
-</div>
+</section>
+</main>
 
 <nav>
-<button class="active" onclick="showPage('homePage',this)"><span>🏠</span>హోమ్</button>
-<button onclick="openGameFromNav(this)"><span>🎮</span>గేమ్</button>
-<button onclick="openFavorites(this)"><span>❤️</span>ఇష్టమైనవి</button>
-<button onclick="openScore(this)"><span>🏆</span>స్కోర్</button>
-<button onclick="shareApp()"><span>📤</span>షేర్</button>
+<button class="active" data-page="homePage" onclick="showPage('homePage',this)"><span>🏠</span>హోమ్</button>
+<button data-page="gamePage" onclick="openGame()"><span>🎮</span>గేమ్</button>
+<button data-page="favoritesPage" onclick="showPage('favoritesPage',this)"><span>❤️</span>ఇష్టమైనవి</button>
+<button data-page="scorePage" onclick="showPage('scorePage',this)"><span>🏆</span>స్కోర్</button>
+<button data-page="sharePage" onclick="showPage('sharePage',this)"><span>📤</span>షేర్</button>
 </nav>
 
+<div class="modal" id="resumeModal">
+<div class="modalbox">
+<h2>🎮 గేమ్ కొనసాగించాలా?</h2>
+<p>మీరు ఇంతకుముందు ఆపిన గేమ్ ఉంది.</p>
+<button onclick="continueGame()">Continue చేయండి</button>
+<br>
+<button class="secondary" onclick="startNewGame()">కొత్త గేమ్ ప్రారంభించండి</button>
+<br>
+<button class="red" onclick="closeModal()">వెనక్కి</button>
+</div>
+</div>
+
 <script>
+// అన్ని ప్రశ్నలు మరియు సరైన సమాధానాలు
 const riddles=[
-{q:"ఎంత పంచినా తగ్గనిది ఏమిటి?",a:"జ్ఞానం",alt:["జ్ఞానము","knowledge","gnanam"]},
-{q:"తలుపులు లేని ఇంట్లో బంగారు పిల్లలు ఎవరు?",a:"గుడ్డు",alt:["గుడ్లు","egg","eggs"]},
-{q:"నన్ను కోస్తే మీరు ఏడుస్తారు. నేనెవరు?",a:"ఉల్లిపాయ",alt:["ఉల్లి","onion","ullipaya"]},
-{q:"కాళ్లు లేవు కానీ ఇంటింటికీ చేరుతుంది. ఏమిటది?",a:"వార్త",alt:["వార్తలు","news","vaartha"]},
-{q:"పగలు నిద్రపోయి రాత్రి మేల్కొనేది ఏమిటి?",a:"గుడ్లగూబ",alt:["గుడ్లగూబ పక్షి","owl","gudlaguba"]},
-{q:"ఎంత తీసినా పెరుగుతూనే ఉండేది ఏమిటి?",a:"గుంత",alt:["గుంట","pit","hole","gunta"]},
-{q:"నీళ్లు తాగితే చచ్చిపోయేది ఏమిటి?",a:"నిప్పు",alt:["మంట","అగ్ని","fire","nippu"]},
-{q:"ఒకే కాలుతో నిలబడి అందరికీ నీడనిచ్చేది ఏమిటి?",a:"గొడుగు",alt:["umbrella","godugu"]},
-{q:"నోరు లేకుండా వార్తలు చెప్పేది ఏమిటి?",a:"వార్తాపత్రిక",alt:["పేపర్","పత్రిక","newspaper","paper"]},
-{q:"పుట్టినప్పుడు పొడవుగా ఉండి, చనిపోయేటప్పుడు చిన్నదయ్యేది ఏమిటి?",a:"కొవ్వొత్తి",alt:["మైనపు బత్తి","candle","kovvotti"]},
-{q:"నోరు లేదు కానీ మాట్లాడుతుంది. అది ఏమిటి?",a:"పుస్తకం",alt:["పుస్తకము","book","pustakam"]},
-{q:"కాళ్లు లేవు కానీ పరుగెడుతుంది. అది ఏమిటి?",a:"నది",alt:["river","nadi"]}
+{
+q:"ఎంత పంచినా తగ్గనిది ఏమిటి?",
+a:"జ్ఞానం",
+alt:["జ్ఞానము","gnanam","gnyanam","gnanam","knowledge","jnanam"]
+},
+{
+q:"తలుపులు లేని ఇంట్లో బంగారు పిల్లలు ఎవరు?",
+a:"గుడ్డు",
+alt:["గుడ్లు","గుడ్డులు","gudlu","guddu","gudlu","gudluu","egg","eggs"]
+},
+{
+q:"నన్ను కోస్తే మీరు ఏడుస్తారు. నేనెవరు?",
+a:"ఉల్లిపాయ",
+alt:["ఉల్లి","ఉల్లిగడ్డ","ullipaya","ullipay","ulli","onion"]
+},
+{
+q:"కాళ్లు లేవు కానీ ఇంటింటికీ చేరుతుంది. ఏమిటది?",
+a:"వార్త",
+alt:["వార్తలు","వార్తా","vaartha","vartha","varthalu","news"]
+},
+{
+q:"పగలు నిద్రపోయి రాత్రి మేల్కొనేది ఏమిటి?",
+a:"గుడ్లగూబ",
+alt:["గుడ్లగూబ పక్షి","గుడ్లగుబ","gudlaguba","gudlagubba","gudlaguba pakshi","owl"]
+},
+{
+q:"ఎంత తీసినా పెరుగుతూనే ఉండేది ఏమిటి?",
+a:"గుంత",
+alt:["గుంట","గోతం","gunta","gunta","guntha","hole","pit"]
+},
+{
+q:"నీళ్లు తాగితే చచ్చిపోయేది ఏమిటి?",
+a:"నిప్పు",
+alt:["మంట","అగ్ని","నిప్పు","nippu","manta","agni","fire"]
+},
+{
+q:"ఒకే కాలుతో నిలబడి అందరికీ నీడనిచ్చేది ఏమిటి?",
+a:"గొడుగు",
+alt:["గొడుగ","godugu","goduga","godugu","umbrella"]
+},
+{
+q:"నోరు లేకుండా వార్తలు చెప్పేది ఏమిటి?",
+a:"వార్తాపత్రిక",
+alt:["పేపర్","పత్రిక","వార్త పత్రిక","vaarthapatrika","varthapatrika","paper","newspaper"]
+},
+{
+q:"పుట్టినప్పుడు పొడవుగా ఉండి, చనిపోయేటప్పుడు చిన్నదయ్యేది ఏమిటి?",
+a:"కొవ్వొత్తి",
+alt:["మైనపు బత్తి","కొవ్వత్తి","kovvotti","kovvothi","kovvotthi","candle","candle light"]
+},
+{
+q:"నోరు లేదు కానీ మాట్లాడుతుంది. అది ఏమిటి?",
+a:"పుస్తకం",
+alt:["పుస్తకము","book","pustakam","pusthakam","pusthakam"]
+},
+{
+q:"కాళ్లు లేవు కానీ పరుగెడుతుంది. అది ఏమిటి?",
+a:"నది",
+alt:["నదీ","river","nadi","nadhi"]
+}
 ];
 
-let favorites=JSON.parse(localStorage.getItem("podupuFavs")||"[]");
-let totalScore=Number(localStorage.getItem("podupuScore")||0);
-let visibleCount=6;
-let gameQuestions=[];
 let currentQuestion=0;
-let roundPoints=0;
-let answered=false;
-let revealed=false;
+let gamePoints=0;
+let gameAnswered=false;
+let gameRevealed=false;
+let gameMessage="";
+let typedAnswer="";
+let gameActive=false;
+let visibleCount=6;
+
+let totalScore=Number(localStorage.getItem("podupuScore")||0);
+let favorites=JSON.parse(localStorage.getItem("podupuFavs")||"[]");
+
+function normalizeAnswer(value){
+ return String(value||"")
+ .toLowerCase()
+ .trim()
+ .replace(/[\s.,!?;:'"()\-–_]/g,"")
+ .replace(/[ాీుూృెేైొోౌంః]/g,x=>x);
+}
+
+function isCorrectAnswer(input,item){
+ const accepted=[item.a,...item.alt];
+ const typed=normalizeAnswer(input);
+ return accepted.some(answer=>normalizeAnswer(answer)===typed);
+}
 
 function saveProgress(){
+ if(!gameActive)return;
  const data={
-  questions:gameQuestions,
-  index:currentQuestion,
-  points:roundPoints,
-  answered:answered,
-  revealed:revealed,
-  input:document.getElementById("gameAnswer").value,
-  message:document.getElementById("gameMessage").textContent
+ currentQuestion,gamePoints,gameAnswered,gameRevealed,
+ gameMessage,typedAnswer,gameActive
  };
  localStorage.setItem("podupuGameProgress",JSON.stringify(data));
 }
 
 function getProgress(){
  try{
-  const data=JSON.parse(localStorage.getItem("podupuGameProgress")||"null");
-  if(!data||!Array.isArray(data.questions)||data.questions.length===0)return null;
-  if(!Number.isInteger(data.index)||data.index<0||data.index>=data.questions.length)return null;
-  if(!data.questions.every(q=>riddles.some(r=>r.q===q.q)))return null;
-  return data;
- }catch{return null;}
+ return JSON.parse(localStorage.getItem("podupuGameProgress"));
+ }catch(e){return null;}
 }
 
-function showPage(id,button){
- document.querySelectorAll(".page").forEach(p=>p.style.display="none");
- document.getElementById(id).style.display="block";
+function showPage(page,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(page).classList.add("active");
  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
  if(button)button.classList.add("active");
- if(id==="homePage")displayRiddles();
- if(id==="favoritesPage")displayFavorites();
- if(id==="scorePage")updateScore();
-}
-
-function displayRiddles(){
- const box=document.getElementById("riddles");
- box.innerHTML="";
- riddles.slice(0,visibleCount).forEach((item,i)=>{
-  const card=document.createElement("div");
-  card.className="riddle";
-  card.innerHTML=`
-   <h2>${item.q}</h2>
-   <p class="answer" id="answer${i}">సమాధానం: ${item.a}</p>
-   <button class="answer-btn" onclick="showAnswer(${i})">సమాధానం చూడండి 👀</button>
-   <button class="action" onclick="toggleFavorite(${i})">${favorites.includes(i)?"❤️ ఇష్టమైనది":"♡ ఇష్టమైనవిగా దాచు"}</button>`;
-  box.appendChild(card);
- });
- document.getElementById("moreBox").style.display=visibleCount>=riddles.length?"none":"block";
-}
-
-function showMoreRiddles(){
- visibleCount=Math.min(visibleCount+6,riddles.length);
- displayRiddles();
-}
-
-function showAnswer(i){
- const el=document.getElementById("answer"+i);
- el.style.display=el.style.display==="block"?"none":"block";
-}
-
-function toggleFavorite(i){
- if(favorites.includes(i))favorites=favorites.filter(x=>x!==i);
- else favorites.push(i);
- localStorage.setItem("podupuFavs",JSON.stringify(favorites));
- displayRiddles();
-}
-
-function displayFavorites(){
- const box=document.getElementById("favoritesRiddles");
- box.innerHTML="";
- const list=favorites.map(i=>riddles[i]).filter(Boolean);
- if(!list.length){box.innerHTML="<p style='padding:20px'>ఇంకా ఇష్టమైన కథలు లేవు ❤️</p>";return;}
- list.forEach(item=>{
-  const i=riddles.indexOf(item);
-  const card=document.createElement("div");
-  card.className="riddle";
-  card.innerHTML=`
-   <h2>${item.q}</h2>
-   <p class="answer" id="fav${i}">సమాధానం: ${item.a}</p>
-   <button class="answer-btn" onclick="showFavAnswer(${i})">సమాధానం చూడండి</button>
-   <button class="action" onclick="toggleFavorite(${i});displayFavorites()">❤️ తీసివేయండి</button>`;
-  box.appendChild(card);
- });
-}
-function showFavAnswer(i){
- const el=document.getElementById("fav"+i);
- el.style.display=el.style.display==="block"?"none":"block";
-}
-function openFavorites(b){showPage("favoritesPage",b);}
-function openScore(b){showPage("scorePage",b);}
-function updateScore(){
- totalScore=Number(localStorage.getItem("podupuScore")||0);
- document.getElementById("myTotalScore").textContent=totalScore;
+ else{
+ const navButton=document.querySelector('nav button[data-page="'+page+'"]');
+ if(navButton)navButton.classList.add("active");
+ }
+ if(page==="favoritesPage")displayFavorites();
+ if(page==="scorePage")updateScore();
 }
 
 function openGame(){
  const progress=getProgress();
- showPage("gamePage",document.querySelectorAll("nav button")[1]);
- if(progress){
-  document.getElementById("resumeModal").style.display="flex";
+ showPage("gamePage");
+ if(progress && progress.gameActive){
+ document.getElementById("resumeModal").classList.add("show");
  }else{
-  newGame();
+ startNewGame();
  }
 }
-function openGameFromNav(b){
- const progress=getProgress();
- showPage("gamePage",b);
- if(progress)document.getElementById("resumeModal").style.display="flex";
- else newGame();
+
+function closeModal(){
+ document.getElementById("resumeModal").classList.remove("show");
+ showPage("homePage");
 }
+
 function continueGame(){
  const data=getProgress();
- document.getElementById("resumeModal").style.display="none";
- if(!data){newGame();return;}
- gameQuestions=data.questions;
- currentQuestion=data.index;
- roundPoints=data.points||0;
- answered=!!data.answered;
- revealed=!!data.revealed;
- showQuestion();
- document.getElementById("gameAnswer").value=data.input||"";
- document.getElementById("gameMessage").textContent=data.message||"";
- if(answered||revealed)finishCurrentQuestion();
+ document.getElementById("resumeModal").classList.remove("show");
+ if(!data){startNewGame();return;}
+ currentQuestion=data.currentQuestion||0;
+ gamePoints=data.gamePoints||0;
+ gameAnswered=!!data.gameAnswered;
+ gameRevealed=!!data.gameRevealed;
+ gameMessage=data.gameMessage||"";
+ typedAnswer=data.typedAnswer||"";
+ gameActive=true;
+ renderQuestion();
 }
-function newGame(){
- document.getElementById("resumeModal").style.display="none";
- gameQuestions=[...riddles];
- currentQuestion=0;
- roundPoints=0;
- answered=false;
- revealed=false;
- showQuestion();
- saveProgress();
-}
-function showQuestion(){
- const item=gameQuestions[currentQuestion];
- answered=false;
- revealed=false;
- document.getElementById("questionNumber").textContent="ప్రశ్న "+(currentQuestion+1)+" / "+gameQuestions.length;
- document.getElementById("gameQuestion").textContent=item.q;
- document.getElementById("gameAnswer").value="";
- document.getElementById("gameAnswer").disabled=false;
- document.getElementById("gameMessage").textContent="";
- document.getElementById("roundScore").textContent="ఈ రౌండ్ స్కోర్: "+roundPoints;
- document.getElementById("submitGameButton").style.display="inline-block";
- document.getElementById("revealButton").style.display="inline-block";
- document.getElementById("nextButton").style.display="none";
- document.getElementById("restartButton").style.display="none";
- saveProgress();
-}
-function normalizeAnswer(value){
- return value.toLowerCase().trim().replace(/\s+/g,"").replace(/[.,!?।]/g,"");
-}
-document.getElementById("gameAnswer").addEventListener("input",saveProgress);
 
-function finishCurrentQuestion(){
- document.getElementById("gameAnswer").disabled=true;
- document.getElementById("submitGameButton").style.display="none";
- document.getElementById("revealButton").style.display="none";
- if(currentQuestion<gameQuestions.length-1){
-  document.getElementById("nextButton").style.display="inline-block";
- }else{
-  document.getElementById("restartButton").style.display="inline-block";
- }
+function startNewGame(){
+ document.getElementById("resumeModal").classList.remove("show");
+ currentQuestion=0;
+ gamePoints=0;
+ gameAnswered=false;
+ gameRevealed=false;
+ gameMessage="";
+ typedAnswer="";
+ gameActive=true;
+ saveProgress();
+ showPage("gamePage");
+ renderQuestion();
 }
-function checkTypedAnswer(){
- if(answered||revealed)return;
- const input=normalizeAnswer(document.getElementById("gameAnswer").value);
- const item=gameQuestions[currentQuestion];
- const valid=[item.a,...(item.alt||[])].map(normalizeAnswer);
- const msg=document.getElementById("gameMessage");
- if(!input){msg.textContent="ముందుగా సమాధానం టైప్ చేయండి!";return;}
- if(valid.includes(input)){
-  answered=true;
-  roundPoints+=10;
-  totalScore+=10;
-  localStorage.setItem("podupuScore",totalScore);
-  msg.textContent="🎉 సరైన సమాధానం! 10 పాయింట్లు వచ్చాయి.";
-  document.getElementById("roundScore").textContent="ఈ రౌండ్ స్కోర్: "+roundPoints;
-  finishCurrentQuestion();
-  saveProgress();
- }else{
-  msg.textContent="❌ తప్పు సమాధానం! మళ్లీ ప్రయత్నించండి.";
-  saveProgress();
+
+function renderQuestion(){
+ const item=riddles[currentQuestion];
+ if(!item){finishGame();return;}
+ document.getElementById("questionCount").textContent=
+ "ప్రశ్న "+(currentQuestion+1)+" / "+riddles.length;
+ document.getElementById("questionText").textContent=item.q;
+ document.getElementById("answerInput").value=typedAnswer;
+ document.getElementById("gameMessage").textContent=gameMessage;
+ document.getElementById("scoreText").textContent="ఈ రౌండ్ స్కోర్: "+gamePoints;
+ const input=document.getElementById("answerInput");
+ input.disabled=gameAnswered||gameRevealed;
+ document.querySelector('#gamePage button[onclick="checkAnswer()"]').disabled=gameAnswered||gameRevealed;
+ document.querySelector('#gamePage button[onclick="revealAnswer()"]').disabled=gameAnswered||gameRevealed;
+ const nextArea=document.getElementById("nextArea");
+ nextArea.innerHTML="";
+ if(gameAnswered||gameRevealed){
+ const btn=document.createElement("button");
+ btn.textContent=currentQuestion===riddles.length-1?"గేమ్ ముగించండి":"తర్వాతి ప్రశ్న";
+ btn.onclick=nextQuestion;
+ nextArea.appendChild(btn);
  }
-}
-function revealGameAnswer(){
- if(answered||revealed)return;
- const item=gameQuestions[currentQuestion];
- revealed=true;
- document.getElementById("gameMessage").textContent="💡 సరైన సమాధానం: "+item.a+" (ఈ ప్రశ్నకు పాయింట్లు రావు)";
- finishCurrentQuestion();
  saveProgress();
 }
-function nextQuestion(){
- if(currentQuestion<gameQuestions.length-1){
-  currentQuestion++;
-  showQuestion();
+
+document.getElementById("answerInput").addEventListener("input",function(){
+ typedAnswer=this.value;
+ saveProgress();
+});
+
+function checkAnswer(){
+ if(gameAnswered||gameRevealed)return;
+ const input=document.getElementById("answerInput").value.trim();
+ if(!input){
+ document.getElementById("gameMessage").textContent="దయచేసి సమాధానం టైప్ చేయండి.";
+ return;
+ }
+ typedAnswer=input;
+ const item=riddles[currentQuestion];
+ if(isCorrectAnswer(input,item)){
+ gameAnswered=true;
+ gamePoints+=10;
+ totalScore+=10;
+ localStorage.setItem("podupuScore",totalScore);
+ gameMessage="✅ సరైన సమాధానం! మీకు 10 పాయింట్లు వచ్చాయి.";
  }else{
-  localStorage.removeItem("podupuGameProgress");
-  document.getElementById("gameMessage").textContent="🏆 గేమ్ పూర్తయింది! మీ రౌండ్ స్కోర్: "+roundPoints;
-  document.getElementById("nextButton").style.display="none";
-  document.getElementById("restartButton").style.display="inline-block";
+ gameMessage="❌ తప్పు సమాధానం! మళ్లీ ప్రయత్నించండి.";
+ }
+ renderQuestion();
+}
+
+function revealAnswer(){
+ if(gameAnswered||gameRevealed)return;
+ gameRevealed=true;
+ gameMessage="సరైన సమాధానం: "+riddles[currentQuestion].a+" (ఈ ప్రశ్నకు పాయింట్లు రావు)";
+ renderQuestion();
+}
+
+function nextQuestion(){
+ if(currentQuestion<riddles.length-1){
+ currentQuestion++;
+ gameAnswered=false;
+ gameRevealed=false;
+ gameMessage="";
+ typedAnswer="";
+ renderQuestion();
+ }else{
+ finishGame();
  }
 }
-function backupScore(){
- const data={
-  score:localStorage.getItem("podupuScore")||"0",
-  favorites:localStorage.getItem("podupuFavs")||"[]",
-  gameProgress:localStorage.getItem("podupuGameProgress")||""
- };
- const file=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(file);
- const link=document.createElement("a");
- link.href=url;link.download="Podupu-Backup.json";link.click();
- setTimeout(()=>URL.revokeObjectURL(url),1000);
- alert("Backup సేవ్ అయింది!");
+
+function finishGame(){
+ gameActive=false;
+ localStorage.removeItem("podupuGameProgress");
+ document.getElementById("questionCount").textContent="గేమ్ పూర్తయింది!";
+ document.getElementById("questionText").textContent="🎉 అభినందనలు!";
+ document.getElementById("answerInput").style.display="none";
+ document.getElementById("gameMessage").textContent="ఈ రౌండ్‌లో మీ స్కోర్: "+gamePoints;
+ document.getElementById("scoreText").textContent="మొత్తం స్కోర్: "+totalScore;
+ document.querySelector('#gamePage button[onclick="checkAnswer()"]').style.display="none";
+ document.querySelector('#gamePage button[onclick="revealAnswer()"]').style.display="none";
+ document.getElementById("nextArea").innerHTML=
+ '<button onclick="resetGameScreen()">మళ్లీ గేమ్ ఆడండి</button>';
 }
-function restoreScore(event){
- const file=event.target.files[0];if(!file)return;
+
+function resetGameScreen(){
+ document.getElementById("answerInput").style.display="block";
+ document.querySelector('#gamePage button[onclick="checkAnswer()"]').style.display="inline-block";
+ document.querySelector('#gamePage button[onclick="revealAnswer()"]').style.display="inline-block";
+ startNewGame();
+}
+
+// HOME QUESTIONS
+function displayRiddles(){
+ const list=document.getElementById("riddleList");
+ list.innerHTML="";
+ riddles.slice(0,visibleCount).forEach((item,index)=>{
+ const div=document.createElement("div");
+ div.className="riddle";
+ const title=document.createElement("strong");
+ title.textContent=(index+1)+". "+item.q;
+ const small=document.createElement("small");
+ small.textContent="పొడుపు కథ";
+ const fav=document.createElement("button");
+ fav.className="secondary";
+ fav.textContent=favorites.includes(index)?"❤️ ఇష్టమైనది":"🤍 ఇష్టమైనదిగా పెట్టు";
+ fav.onclick=()=>toggleFavorite(index);
+ div.append(title,small,fav);
+ list.appendChild(div);
+ });
+ document.getElementById("moreBtn").style.display=
+ visibleCount>=riddles.length?"none":"inline-block";
+}
+
+function showMore(){
+ visibleCount=riddles.length;
+ displayRiddles();
+}
+
+function toggleFavorite(index){
+ if(favorites.includes(index)){
+ favorites=favorites.filter(x=>x!==index);
+ }else{
+ favorites.push(index);
+ }
+ localStorage.setItem("podupuFavs",JSON.stringify(favorites));
+ displayRiddles();
+ displayFavorites();
+}
+
+function displayFavorites(){
+ const list=document.getElementById("favoritesList");
+ list.innerHTML="";
+ if(favorites.length===0){
+ list.textContent="ఇంకా ఇష్టమైన ప్రశ్నలు లేవు.";
+ return;
+ }
+ favorites.forEach(index=>{
+ const item=riddles[index];
+ if(!item)return;
+ const div=document.createElement("div");
+ div.className="riddle";
+ const title=document.createElement("strong");
+ title.textContent=item.q;
+ const btn=document.createElement("button");
+ btn.className="red";
+ btn.textContent="తొలగించు";
+ btn.onclick=()=>toggleFavorite(index);
+ div.append(title,btn);
+ list.appendChild(div);
+ });
+}
+
+function updateScore(){
+ document.getElementById("totalScore").textContent=totalScore;
+}
+
+function resetScore(){
+ if(confirm("మీ స్కోర్‌ను రీసెట్ చేయాలా?")){
+ totalScore=0;
+ localStorage.setItem("podupuScore","0");
+ updateScore();
+ }
+}
+
+// BACKUP AND RESTORE
+function backupData(){
+ const data={
+ score:totalScore,
+ favorites:favorites,
+ gameProgress:getProgress()
+ };
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="telugu-podupu-backup.json";
+ a.click();
+ URL.revokeObjectURL(url);
+}
+
+function restoreData(event){
+ const file=event.target.files[0];
+ if(!file)return;
  const reader=new FileReader();
  reader.onload=function(e){
-  try{
-   const data=JSON.parse(e.target.result);
-   if(data.score===undefined||!Number.isFinite(Number(data.score))||Number(data.score)<0)throw Error();
-   localStorage.setItem("podupuScore",Number(data.score));
-   if(typeof data.favorites==="string"){
-    const saved=JSON.parse(data.favorites);
-    if(Array.isArray(saved)){
-     favorites=saved.filter(i=>Number.isInteger(i)&&i>=0&&i<riddles.length);
-     localStorage.setItem("podupuFavs",JSON.stringify(favorites));
-    }
-   }
-   if(typeof data.gameProgress==="string"&&data.gameProgress){
-    localStorage.setItem("podupuGameProgress",data.gameProgress);
-   }
-   updateScore();
-   alert("Backup విజయవంతంగా Restore అయింది!");
-  }catch{alert("Backup ఫైల్ సరిగ్గా లేదు!");}
-  event.target.value="";
+ try{
+ const data=JSON.parse(e.target.result);
+ totalScore=Number(data.score)||0;
+ favorites=Array.isArray(data.favorites)?data.favorites:[];
+ localStorage.setItem("podupuScore",totalScore);
+ localStorage.setItem("podupuFavs",JSON.stringify(favorites));
+ if(data.gameProgress){
+ localStorage.setItem("podupuGameProgress",JSON.stringify(data.gameProgress));
+ }
+ updateScore();
+ displayFavorites();
+ alert("బ్యాకప్ విజయవంతంగా రీస్టోర్ అయింది!");
+ }catch(err){
+ alert("ఈ బ్యాకప్ ఫైల్ సరైనది కాదు.");
+ }
  };
  reader.readAsText(file);
+ event.target.value="";
 }
+
 function shareApp(){
- const data={title:"తెలుగు పొడుపు కథలు",text:"తెలుగు పొడుపు కథలు చదవండి, గేమ్ ఆడండి!",url:location.href};
- if(navigator.share)navigator.share(data).catch(()=>{});
- else alert("మీ బ్రౌజర్ Share ఆప్షన్ ఉపయోగించండి.");
+ const shareData={
+ title:"తెలుగు పొడుపు కథలు",
+ text:"తెలుగు పొడుపు కథల గేమ్ ఆడండి!",
+ url:location.href
+ };
+ if(navigator.share){
+ navigator.share(shareData).catch(()=>{});
+ }else if(navigator.clipboard){
+ navigator.clipboard.writeText(location.href);
+ alert("లింక్ కాపీ అయింది!");
+ }else{
+ prompt("ఈ లింక్ కాపీ చేయండి",location.href);
+ }
 }
+
+// మొదటిసారి యాప్ ఓపెన్ అయినప్పుడు
 displayRiddles();
 updateScore();
 </script>
