@@ -26,12 +26,18 @@ input[type=text]{width:100%;padding:17px;border:2px solid #16815c;border-radius:
 .muted{color:#668174}
 .result{font-size:20px;font-weight:bold;text-align:center;margin:20px 0}
 .bigbtn{width:100%;font-size:20px;padding:18px}
-.riddle{border-bottom:1px solid #e7eee9;padding:20px 2px}
+
+/* ప్రశ్నల డిజైన్ */
+.riddle{border-bottom:1px solid #e7eee9;padding:12px 2px}
 .riddle:last-child{border:0}
-.riddle strong{display:block;font-size:20px;line-height:1.7;margin-bottom:12px}
-.answer-text{display:none;color:#087d55;font-size:19px;font-weight:bold;background:#e5f4ec;padding:14px;border-radius:14px;margin:12px 0}
-.riddle-actions{display:flex;flex-wrap:wrap;gap:4px}
-.riddle-actions button{font-size:15px;padding:13px 16px}
+.riddle strong{display:block;font-size:19px;line-height:1.5;margin-bottom:10px}
+.answer-text{display:none;color:#087d55;font-size:17px;font-weight:bold;background:#e5f4ec;padding:10px;border-radius:12px;margin:8px 0}
+.riddle-actions{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:5px}
+.riddle-actions button{flex:1;min-width:0;white-space:normal;font-size:13px;line-height:1.4;padding:12px 5px;margin:3px 0}
+
+/* మరిన్ని కథలు బటన్ */
+#moreBtn{background:#087d55;color:white;border-radius:30px;padding:14px 24px;font-size:17px}
+
 nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:9px 2px 12px;box-shadow:0 -4px 18px #00000010;z-index:5}
 nav button{background:transparent;color:#356b55;padding:8px 5px;margin:0;font-size:13px;flex:1;border-radius:15px}
 nav button span{display:block;font-size:25px;margin-bottom:4px}
@@ -62,7 +68,7 @@ textarea{width:100%;min-height:100px;border:1px solid #ccc;border-radius:12px;pa
 <h2>📚 పొడుపు కథలు</h2>
 <div id="riddleList"></div>
 <div class="center">
-<button class="secondary" id="moreBtn" onclick="showMore()">మరిన్ని పొడుపు కథలు</button>
+<button id="moreBtn" onclick="showMore()">మరిన్ని పొడుపు కథలు</button>
 </div>
 </div>
 </section>
@@ -323,7 +329,7 @@ function resetGameScreen(){
  startNewGame();
 }
 
-// హోమ్ పేజీ పొడుపు కథలు
+// హోమ్ పేజీ ప్రశ్నలు + సమాధానం + ఫేవరెట్స్
 function displayRiddles(){
  const list=document.getElementById("riddleList");
  list.innerHTML="";
@@ -343,7 +349,7 @@ function displayRiddles(){
  actions.className="riddle-actions";
 
  const answerBtn=document.createElement("button");
- answerBtn.textContent=shownAnswers.has(index)?"సమాధానం దాచండి 🙈":"సమాధానం చూడండి 👀";
+ answerBtn.textContent=shownAnswers.has(index)?"సమాధానం దాచు 🙈":"సమాధానం చూడు 👀";
  answerBtn.onclick=()=>{
  if(shownAnswers.has(index))shownAnswers.delete(index);
  else shownAnswers.add(index);
